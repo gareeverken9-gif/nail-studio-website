@@ -397,3 +397,29 @@ h1 em, h2 em { color: var(--rose-deep); font-weight: 400; }
     stroke-linecap: round;
     stroke-linejoin: round;
 }
+
+
+/* Delicate beige sparkle icons */
+.sparkle-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #b7a18e;
+    line-height: 1;
+}
+.sparkle-icon svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+}
+.note-mark.sparkle-icon {
+    width: 18px;
+    height: 18px;
+    font-size: 0;
+}
+.strip-sparkle.sparkle-icon {
+    width: 12px;
+    height: 12px;
+    flex: 0 0 12px;
+}
