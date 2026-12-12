@@ -1,134 +1,134 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nail Studio | Маникюр</title>
+    <meta name="description" content="NAIL STUDIO — эстетичный маникюр, уход за руками и аккуратное покрытие. Посмотрите услуги и примеры работ.">
+    <meta name="theme-color" content="#f7f3ef">
+    <title>NAIL STUDIO — эстетика маникюра</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
     <header class="header">
-        <div class="logo">NAIL STUDIO</div>
+        <a class="logo" href="#home" aria-label="NAIL STUDIO — на главную">NAIL<span>STUDIO</span></a>
 
-        <nav>
-    <a href="#home">Главная</a>
-    <a href="#services">Услуги</a>
-    <a href="#gallery">Наши работы</a>
-    <a href="#contacts">Контакты</a>
-</nav>
+        <nav class="navigation" aria-label="Основная навигация">
+            <a href="#home">Главная</a>
+            <a href="#services">Услуги</a>
+            <a href="#gallery">Портфолио</a>
+            <a href="#contacts">Контакты</a>
+        </nav>
 
-        <a href="#contacts" class="header-button">
-            Записаться
-        </a>
+        <a href="#contacts" class="header-button">Записаться <span aria-hidden="true">↗</span></a>
     </header>
 
     <main>
         <section class="hero" id="home">
-
             <div class="hero-content">
-                <span class="subtitle">
-                    BEAUTY • CARE • ELEGANCE
-                </span>
-
-                <h1>
-                    Красота начинается
-                    <span>с деталей</span>
-                </h1>
-
-                <p>
-                    Профессиональный маникюр,
-                    забота о ваших руках и атмосфера
-                    настоящей эстетики.
-                </p>
-
-                <a href="#contacts" class="main-button">
-                    Записаться на маникюр
-                </a>
+                <span class="eyebrow"><span class="eyebrow-line"></span> BEAUTY · CARE · ELEGANCE</span>
+                <h1>Искусство<br>быть <em>собой.</em></h1>
+                <p class="hero-description">Эстетичный маникюр, деликатный уход и внимание к каждой детали. Время, которое принадлежит только вам.</p>
+                <a href="#contacts" class="main-button">Выбрать время <span aria-hidden="true">↗</span></a>
+                <div class="hero-note"><span class="note-mark">✳</span> Красота в простоте и деталях</div>
             </div>
 
-            <div class="hero-decoration">
-                <div class="decoration-circle"></div>
-                <span>YOUR BEAUTY</span>
-                <strong>NAIL<br>STUDIO</strong>
+            <div class="hero-visual">
+                <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=1200&auto=format&fit=crop&q=85" alt="Элегантный нюдовый маникюр" fetchpriority="high">
+                <div class="visual-caption"><span>NAIL CARE</span><span>01 / 03</span></div>
             </div>
-
+            <span class="hero-index" aria-hidden="true">EST. BEAUTY</span>
         </section>
-    
-<section class="services" id="services">
 
-    <div class="section-heading">
-        <span>OUR SERVICES</span>
-        <h2>Наши услуги</h2>
-        <p>Красота и забота в каждой детали</p>
-    </div>
+        <section class="intro-strip" aria-label="Особенности студии">
+            <span>ВНИМАНИЕ К ДЕТАЛЯМ</span><i>✳</i>
+            <span>АККУРАТНАЯ РАБОТА</span><i>✳</i>
+            <span>ВАШЕ ВРЕМЯ ДЛЯ СЕБЯ</span>
+        </section>
 
-    <div class="service-list">
+        <section class="services section" id="services">
+            <div class="section-heading">
+                <span class="eyebrow">OUR SERVICES</span>
+                <h2>Уход, который <em>чувствуется.</em></h2>
+                <p>Выберите услугу для своего настроения.</p>
+            </div>
 
-        <div class="service-card">
-            <h3>Маникюр</h3>
-            <p>Аккуратная обработка ногтей</p>
-            <strong>от 1 500 ₽</strong>
-        </div>
+            <div class="service-list">
+                <article class="service-card">
+                    <span class="service-number">01</span>
+                    <div class="service-card-body">
+                        <h3>Маникюр</h3>
+                        <p>Бережная обработка и аккуратная форма ногтей.</p>
+                    </div>
+                    <strong>от 1 500 ₽</strong>
+                </article>
+                <article class="service-card">
+                    <span class="service-number">02</span>
+                    <div class="service-card-body">
+                        <h3>Маникюр + покрытие</h3>
+                        <p>Идеальная база и стойкое однотонное покрытие.</p>
+                    </div>
+                    <strong>от 2 000 ₽</strong>
+                </article>
+                <article class="service-card">
+                    <span class="service-number">03</span>
+                    <div class="service-card-body">
+                        <h3>Френч</h3>
+                        <p>Классический дизайн с тонким акцентом.</p>
+                    </div>
+                    <strong>от 2 500 ₽</strong>
+                </article>
+            </div>
+            <p class="price-note">* Указаны примерные цены для демонстрации. Актуальный прайс уточняйте у мастера.</p>
+        </section>
 
-        <div class="service-card">
-            <h3>Маникюр + покрытие</h3>
-            <p>Маникюр с гель-лаком</p>
-            <strong>от 2 000 ₽</strong>
-        </div>
+        <section class="gallery section" id="gallery">
+            <div class="section-heading section-heading-row">
+                <div>
+                    <span class="eyebrow">SELECTED WORKS</span>
+                    <h2>Маленькие <em>шедевры.</em></h2>
+                </div>
+                <p>Несколько идей для вашего следующего образа.</p>
+            </div>
 
-        <div class="service-card">
-            <h3>Френч</h3>
-            <p>Элегантный французский дизайн</p>
-            <strong>от 2 500 ₽</strong>
-        </div>
+            <div class="gallery-grid">
+                <figure class="gallery-item gallery-item-tall">
+                    <img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?w=900&auto=format&fit=crop&q=85" alt="Пример аккуратного маникюра" loading="lazy">
+                    <figcaption><span>01</span> Минимализм</figcaption>
+                </figure>
+                <figure class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?w=900&auto=format&fit=crop&q=85" alt="Дизайн ногтей в нежных оттенках" loading="lazy">
+                    <figcaption><span>02</span> Нежные оттенки</figcaption>
+                </figure>
+                <figure class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=900&auto=format&fit=crop&q=85" alt="Маникюр с глянцевым покрытием" loading="lazy">
+                    <figcaption><span>03</span> Чистая классика</figcaption>
+                </figure>
+            </div>
+        </section>
 
-    </div>
-
-</section>
-
-<section class="gallery" id="gallery">
-    <div class="section-heading">
-        <span>OUR PORTFOLIO</span>
-        <h2>Наши работы</h2>
-        <p>Красота в каждой детали</p>
-    </div>
-
-    <div class="gallery-grid">
-        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=800" alt="Маникюр">
-        <img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?w=800" alt="Дизайн ногтей">
-        <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?w=800" alt="Покрытие ногтей">
-    </div>
-</section>
-
-<section class="contacts" id="contacts">
-    <div class="section-heading">
-        <span>CONTACTS</span>
-        <h2>Будем рады видеть вас</h2>
-        <p>Запишитесь на удобное для вас время</p>
-    </div>
-
-    <div class="contact-card">
-        <h3>NAIL STUDIO</h3>
-        <p>Профессиональный маникюр с заботой о вас.</p>
-
-        <p>График: ежедневно, 10:00–20:00</p>
-        <p>Адрес: укажите адрес студии</p>
-
-        <a href="https://t.me/your_username" class="main-button">
-            Записаться в Telegram
-        </a>
-    </div>
-</section>
-
-<footer class="footer">
-    <p>© 2026 NAIL STUDIO</p>
-    <p>Красота начинается с деталей</p>
-</footer>
-
+        <section class="contact-section section" id="contacts">
+            <div class="contact-copy">
+                <span class="eyebrow">LET'S MEET</span>
+                <h2>Ваш момент<br><em>начинается здесь.</em></h2>
+                <p>Будем рады помочь выбрать услугу и ответить на ваши вопросы.</p>
+            </div>
+            <div class="contact-card">
+                <span class="contact-card-label">NAIL STUDIO · CONTACTS</span>
+                <div class="contact-detail"><span>ГРАФИК</span><strong>Ежедневно, 10:00–20:00</strong></div>
+                <div class="contact-detail"><span>АДРЕС</span><strong>Добавьте адрес студии</strong></div>
+                <div class="contact-detail"><span>ЗАПИСЬ</span><strong>Добавьте ссылку на Telegram или телефон</strong></div>
+                <a href="#contacts" class="contact-placeholder" aria-label="Настроить ссылку для записи">Настроить запись <span aria-hidden="true">↗</span></a>
+            </div>
+        </section>
     </main>
 
+    <footer class="footer">
+        <a class="logo logo-footer" href="#home">NAIL<span>STUDIO</span></a>
+        <p>Красота начинается с внимания к себе.</p>
+        <span>© 2026 NAIL STUDIO</span>
+    </footer>
 </body>
 </html>
-<!-- Проверка прямого редактирования через ChatGPT -->
