@@ -381,19 +381,24 @@ h1 em, h2 em { color: var(--rose-deep); font-weight: 400; }
 /* Consistent arrow icons on all devices */
 .arrow-icon {
     display: inline-flex;
-    width: 14px;
-    height: 14px;
-    flex: 0 0 14px;
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
     align-items: center;
     justify-content: center;
+    vertical-align: middle;
+    line-height: 0;
 }
 .arrow-icon svg {
     display: block;
-    width: 100%;
-    height: 100%;
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    min-height: 16px;
+    overflow: visible;
     fill: none;
     stroke: currentColor;
-    stroke-width: 1.5;
+    stroke-width: 1.6;
     stroke-linecap: round;
     stroke-linejoin: round;
 }
@@ -405,21 +410,34 @@ h1 em, h2 em { color: var(--rose-deep); font-weight: 400; }
     align-items: center;
     justify-content: center;
     color: #b7a18e;
-    line-height: 1;
+    line-height: 0;
+    vertical-align: middle;
 }
 .sparkle-icon svg {
     display: block;
     width: 100%;
     height: 100%;
+    overflow: visible;
     fill: currentColor;
 }
 .note-mark.sparkle-icon {
     width: 18px;
     height: 18px;
+    min-width: 18px;
+    flex: 0 0 18px;
     font-size: 0;
+}
+.note-mark.sparkle-icon svg {
+    width: 18px;
+    height: 18px;
 }
 .strip-sparkle.sparkle-icon {
     width: 12px;
     height: 12px;
+    min-width: 12px;
     flex: 0 0 12px;
+}
+.strip-sparkle.sparkle-icon svg {
+    width: 12px;
+    height: 12px;
 }
