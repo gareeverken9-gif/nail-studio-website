@@ -313,3 +313,66 @@ h1 em, h2 em { color: var(--rose-deep); font-weight: 400; }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+
+/* Online booking form */
+.booking-section { background: var(--paper); }
+.booking-section .section-heading { max-width: 650px; margin-bottom: 42px; }
+.booking-form {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 38px;
+    background: var(--paper-light);
+    border: 1px solid var(--line);
+    display: grid;
+    gap: 20px;
+}
+.booking-form label {
+    display: grid;
+    gap: 9px;
+    color: #625952;
+    font-size: 11px;
+    letter-spacing: .5px;
+}
+.booking-form input, .booking-form select, .booking-form textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 13px 14px;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    outline: none;
+    background: #fff;
+    color: var(--ink);
+    font: 13px var(--sans);
+}
+.booking-form textarea { min-height: 100px; resize: vertical; }
+.booking-form input:focus, .booking-form select:focus, .booking-form textarea:focus {
+    border-color: var(--rose-deep);
+    box-shadow: 0 0 0 2px rgba(173,129,123,.12);
+}
+.booking-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.optional-label { color: #a1948c; font-size: 10px; }
+.booking-trap { position: absolute !important; left: -10000px !important; width: 1px !important; height: 1px !important; opacity: 0 !important; }
+.booking-submit {
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    border: 0;
+    background: var(--ink);
+    color: #fff;
+    font: 11px var(--sans);
+    letter-spacing: .5px;
+    cursor: pointer;
+    transition: background .25s ease;
+}
+.booking-submit:hover { background: var(--rose-deep); }
+.booking-submit:disabled { opacity: .65; cursor: wait; }
+.booking-status { color: var(--muted); font-size: 10px; line-height: 1.7; }
+.booking-status.is-success { color: #477354; }
+.booking-status.is-error { color: #a34f4f; }
+@media (max-width: 680px) {
+    .booking-form { padding: 25px 19px; }
+    .booking-form-row { grid-template-columns: 1fr; }
+}
