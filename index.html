@@ -22,7 +22,7 @@
             <a href="#contacts">Контакты</a>
         </nav>
 
-        <a href="#contacts" class="header-button">Записаться <span aria-hidden="true">↗</span></a>
+        <a href="#booking" class="header-button">Записаться <span aria-hidden="true">↗</span></a>
     </header>
 
     <main>
@@ -31,7 +31,7 @@
                 <span class="eyebrow"><span class="eyebrow-line"></span> BEAUTY · CARE · ELEGANCE</span>
                 <h1>Искусство<br>быть <em>собой.</em></h1>
                 <p class="hero-description">Эстетичный маникюр, деликатный уход и внимание к каждой детали. Время, которое принадлежит только вам.</p>
-                <a href="#contacts" class="main-button">Выбрать время <span aria-hidden="true">↗</span></a>
+                <a href="#booking" class="main-button">Выбрать время <span aria-hidden="true">↗</span></a>
                 <div class="hero-note"><span class="note-mark">✳</span> Красота в простоте и деталях</div>
             </div>
 
@@ -109,6 +109,42 @@
             </div>
         </section>
 
+
+        <section class="booking-section section" id="booking">
+            <div class="section-heading">
+                <span class="eyebrow">ONLINE BOOKING</span>
+                <h2>Запись на <em>маникюр.</em></h2>
+                <p>Оставьте контакты — мастер получит вашу заявку в Telegram и свяжется с вами для подтверждения.</p>
+            </div>
+            <form class="booking-form" id="booking-form">
+                <label>Ваше имя<input name="name" type="text" autocomplete="name" maxlength="60" placeholder="Как к вам обращаться" required></label>
+                <label>Телефон<input name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+7 (___) ___-__-__" required></label>
+                <label>Услуга
+                    <select name="service" required>
+                        <option value="">Выберите услугу</option>
+                        <option>Маникюр — от 1 500 ₽</option>
+                        <option>Маникюр + покрытие — от 2 000 ₽</option>
+                        <option>Френч — от 2 500 ₽</option>
+                    </select>
+                </label>
+                <div class="booking-form-row">
+                    <label>Желаемая дата<input name="date" type="date" required></label>
+                    <label>Удобное время
+                        <select name="time" required>
+                            <option value="">Выберите время</option>
+                            <option>10:00</option><option>11:00</option><option>12:00</option>
+                            <option>13:00</option><option>14:00</option><option>15:00</option>
+                            <option>16:00</option><option>17:00</option><option>18:00</option><option>19:00</option>
+                        </select>
+                    </label>
+                </div>
+                <label>Комментарий <span class="optional-label">(необязательно)</span><textarea name="comment" rows="3" maxlength="500" placeholder="Пожелания к записи"></textarea></label>
+                <input class="booking-trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <button class="booking-submit" type="submit">Отправить заявку <span aria-hidden="true">↗</span></button>
+                <p class="booking-status" id="booking-status" role="status" aria-live="polite">Отправляя форму, вы соглашаетесь на передачу указанных данных мастеру для связи по поводу записи.</p>
+            </form>
+        </section>
+
         <section class="contact-section section" id="contacts">
             <div class="contact-copy">
                 <span class="eyebrow">LET'S MEET</span>
@@ -120,7 +156,7 @@
                 <div class="contact-detail"><span>ГРАФИК</span><strong>Ежедневно, 10:00–20:00</strong></div>
                 <div class="contact-detail"><span>АДРЕС</span><strong>Добавьте адрес студии</strong></div>
                 <div class="contact-detail"><span>ЗАПИСЬ</span><strong>Добавьте ссылку на Telegram или телефон</strong></div>
-                <a href="#contacts" class="contact-placeholder" aria-label="Настроить ссылку для записи">Настроить запись <span aria-hidden="true">↗</span></a>
+                <a href="#booking" class="contact-placeholder">Оставить заявку <span aria-hidden="true">↗</span></a>
             </div>
         </section>
     </main>
@@ -130,5 +166,47 @@
         <p>Красота начинается с внимания к себе.</p>
         <span>© 2026 NAIL STUDIO</span>
     </footer>
+
+    <script>
+    (() => {
+        const form = document.getElementById('booking-form');
+        const status = document.getElementById('booking-status');
+        const dateInput = form.elements.date;
+        const today = new Date();
+        const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+        dateInput.min = localToday;
+
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            if (!form.reportValidity()) return;
+            const button = form.querySelector('button[type="submit"]');
+            const data = Object.fromEntries(new FormData(form).entries());
+            button.disabled = true;
+            button.textContent = 'Отправляем…';
+            status.textContent = 'Пожалуйста, подождите.';
+            status.classList.remove('is-error', 'is-success');
+            try {
+                const response = await fetch('https://throbbing-darkness-103a.gareeverken9.workers.dev/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const result = await response.json();
+                if (!response.ok || !result.ok) throw new Error(result.error || 'Не удалось отправить заявку.');
+                form.reset();
+                dateInput.min = localToday;
+                status.textContent = 'Заявка отправлена! Мастер получил её в Telegram и свяжется с вами для подтверждения.';
+                status.classList.add('is-success');
+            } catch (error) {
+                status.textContent = 'Не удалось отправить заявку. Попробуйте ещё раз или свяжитесь с мастером другим способом.';
+                status.classList.add('is-error');
+            } finally {
+                button.disabled = false;
+                button.innerHTML = 'Отправить заявку <span aria-hidden="true">↗</span>';
+            }
+        });
+    })();
+    </script>
+
 </body>
 </html>
