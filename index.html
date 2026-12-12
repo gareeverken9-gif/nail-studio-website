@@ -198,7 +198,7 @@
                 status.textContent = 'Заявка отправлена! Мастер получил её в Telegram и свяжется с вами для подтверждения.';
                 status.classList.add('is-success');
             } catch (error) {
-                status.textContent = 'Не удалось отправить заявку. Попробуйте ещё раз или свяжитесь с мастером другим способом.';
+                status.textContent = 'Ошибка отправки: ' + (error && error.message ? error.message : 'неизвестная ошибка') + '. Проверьте данные и попробуйте ещё раз.';
                 status.classList.add('is-error');
             } finally {
                 button.disabled = false;
